@@ -1,9 +1,9 @@
 # BUY
 
 Вызываемые функции
-[get_instruments]()
-[add_instrument]()
-[buy_position]()
+[get_instruments](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/business/get_instruments.md)
+[add_instrument](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/tech/add_instrument.md)
+[buy_position](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/business/buy_position.md)
 
 Пользователь сообщает о выполнении операции покупки акций. Пользователь должен сообщить:
 
