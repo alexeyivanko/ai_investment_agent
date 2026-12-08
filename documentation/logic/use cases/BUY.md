@@ -1,10 +1,5 @@
 # BUY
 
-Вызываемые функции
-[get_instruments](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/business/get_instruments.md)
-[add_instrument](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/tech/add_instrument.md)
-[buy_position](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/business/buy_position.md)
-
 Пользователь сообщает о выполнении операции покупки акций. Пользователь должен сообщить:
 
 1. Компанию, акции которой приобретены
@@ -34,14 +29,14 @@
 - Общая сумма сделки с учетом комисии
 - Валюта сделки
 
-После получения данных производится проверка наличия приобретаемой акции в списке инструментов функцией get_instruments.
+После получения данных производится проверка наличия приобретаемой акции в списке инструментов функцией [get_instruments](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/business/get_instruments.md).
 
 В случае расчета каких либо показателей (цены, валюты), то необходимо предварительно согласовать с пользователем как будет добавлена операция до ее сохранения.
 
 В случае отсутствия приобретенной акции, производится анализ компании и соответствие этой компании инвестиционной стратегии. После чего пользователю сообщается об этом и предлагается:
 
 1. Отменить инвестицию (продать акцию). Необходимо получить подтверждение от пользователя.
-2. В случае если компания подходит в уже существующий инвестиционный портфель, то предложить пользователю добавить акцию в список инструментов. Добавить в случае согласия функцией add_instrument.
+2. В случае если компания подходит в уже существующий инвестиционный портфель, то предложить пользователю добавить акцию в список инструментов. Добавить в случае согласия функцией [add_instrument](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/tech/add_instrument.md).
 3. В случае если компания не подходит под инвестиционноую стратегию портфеля, но пользователь желает оставить ее, то добавить акцию в портфель с указанием причины инвестиции “self-user decision”
 
-Функцией buy_position добавить информацию о совершенной сделке.
+Функцией [buy_position](https://github.com/alexeyivanko/ai_investment_agent/blob/23e361818aa6212004459d0dea43798fac9616be/documentation/logic/functions/business/buy_position.md) добавить информацию о совершенной сделке.
