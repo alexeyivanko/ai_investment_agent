@@ -19,3 +19,5 @@ https://lucid.app/lucidchart/746ec417-f5b1-4af1-a6bd-7945bd15b9a0/edit?viewport_
 Таблица Portfolio_positions - информация о всех бумагах в портфеле пользователя, их количестве и реализованной прибыли по каждой из позиций.
 
 Таблица Portfolio_cash_balances - содержит информацию о располагаемых средствах и валютах счетов пользователя.
+
+DDL located [here][https://github.com/alexeyivanko/ai_investment_agent/blob/3ffcbdb42291dd92b401b4299dcd957a0eb69424/documentation/DDL.sql]
