@@ -1,0 +1,11 @@
+[project]
+name = "ai-investment-agent"
+version = "0.1.0"
+description = "Telegram-бот с LLM-агентом для учёта инвестиционного портфеля"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

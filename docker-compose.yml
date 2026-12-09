@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-investor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-investor}
+      POSTGRES_DB: ${POSTGRES_DB:-investment}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-investor}:${POSTGRES_PASSWORD:-investor}@db:5432/${POSTGRES_DB:-investment}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Запуск тестов: docker compose --profile test run --rm test
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql://${POSTGRES_USER:-investor}:${POSTGRES_PASSWORD:-investor}@db:5432/investment_test
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
