@@ -49,10 +49,10 @@
         - `exchange_rate` - значение входного параметра `exchange_rate`
 - Производится вызов функции get_portfolio_positions по `instrument_id`
     - Рассчитывается переменная `new_avg_cost_usd` по формуле:
-    `new_avg_cost_usd` = (`old_shares` * `old_avg_price` + `new_shares` * `calc_avg_cost_usd`) / (`old_shares` + `new_shares`),
+    `new_avg_cost_usd` = (`old_shares` * `old_avg_price` + `bought_shares` * `calc_avg_cost_usd`) / (`old_shares` + `bought_shares`),
     где:
         - `old_shares` - значение атрибута `shares` имеющееся записи в таблице portfolio_positions (0 в случае отсутствия позиции)
-        - `new_share` - значение параметра `shares` в вызове функции buy_position
+        - `bought_shares` - значение параметра `shares` в вызове функции buy_position
         - `old_avg_price` - значение атрибута `avg_cost_usd` имеющеся записи в таблице portfolio_positions (0 в случае отсутствия позиции)
         - `calc_avg_cost_usd` - рассчитанное значение (переменная) средней цены акции
     - Рассчитывается переменная `new_shares` по формуле:
@@ -76,5 +76,6 @@
     - `instrument_id` - значение входного параметра `instrument_id`
     - `shares` - значение рассчитанной переменной `new_shares`
     - `avg_cost_usd` - значение переменной `new_avg_cost_usd`
+    - `operation_type_id` = 1
 
 Все функции вызываются в рамках одной транзакции к БД. В случае ошибки сохранения в одну из таблиц все изменения откатываются.
