@@ -18,25 +18,25 @@
     - `include_canceled` = FALSE
 - По полученному списку операций производится последовательный расчет и вызов соответствующих функций:
     - для операций покупки:
-        - Производится вызов функции get_portfolio_positions.
-        - Производится вызов функции update_portfolio_position с параметрами:
+        - Производится вызов функции `get_portfolio_positions`.
+        - Производится вызов функции `update_portfolio_position` с параметрами:
             - `instrument_id` - значение входного параметра `instrument_id`
             - `shares` - значение рассчитывается аналогично алгоритму описанному в функции buy_position
             - `avg_cost_usd` - значение рассчитывается аналогично алгоритму описанному в функции buy_position
     - для операций продажи:
-        - Производится вызов функции get_portfolio_positions.
-        - Производится вызов функции update_portfolio_position с параметрами:
+        - Производится вызов функции `get_portfolio_positions`.
+        - Производится вызов функции `update_portfolio_position` с параметрами:
             - `instrument_id` - значение входного параметра `instrument_id`
             - `shares` - значение рассчитывается аналогично алгоритму описанному в функции sell_position
             - `avg_cost_usd` - значение рассчитывается аналогично алгоритму описанному в функции sell_position
             - `realized_pnl_usd` - значение рассчитывается аналогично алгоритму описанному в функции sell_position
     - для операций начисления дивидендов:
-        - Вызывается функция update_portfolio_position и передаются параметры:
+        - Вызывается функция `update_portfolio_position` и передаются параметры:
             - `instrument_id` - значение входного параметра `instrument_id` этой функции
             - `dividends_usd` - значение переменной dividends_amount_usd, рассчитывается аналогично алгоритму описанному в функции add_dividends
     - для операций сплита акций:
-        - Производится вызов функции get_portfolio_positions по `instrument_id`
-        - Производится вызов функции update_portfolio_position с передачей параметров:
+        - Производится вызов функции `get_portfolio_positions` по `instrument_id`
+        - Производится вызов функции `update_portfolio_position` с передачей параметров:
             - `instrument_id` - значение входного параметра `instrument_id` этой функции
             - `shares` - рассчитывается аналогично алгоритму описанному в функции split_position
             - `avg_cost_usd` - рассчитывается аналогично алгоритму описанному в функции split_position

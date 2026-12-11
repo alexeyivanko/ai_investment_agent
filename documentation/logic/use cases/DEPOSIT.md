@@ -10,4 +10,4 @@
 
 Если пользователь не сообщил дату и время, взять текущую. Если пользователь сообщил только дату, то принять время 00:00.
 
-Вызвать функцию [deposit](https://github.com/alexeyivanko/ai_investment_agent/blob/63051791376fc1f20bf90ce9ea44afef4d2d84c9/documentation/logic/functions/business/deposit.md) и сохранить информацию о вводе средств.
+Вызвать функцию [deposit] и сохранить информацию о вводе средств.

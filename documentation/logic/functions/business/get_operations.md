@@ -28,14 +28,14 @@
 SELECT *
 FROM operations
 WHERE canceled = FALSE 
-			AND instrument_id = :instrument_id 
-			AND operation_type_id = :operation_type_id
+			AND (instrument_id IS NULL OR instrument_id = :instrument_id)
+			AND (operation_type_id IS NULL OR operation_type_id = :operation_type_id)
 			AND (:created_after IS NULL OR created_at >= :created_after)
 			AND (:created_before IS NULL OR created_at <= :created_before)
 			AND (:executed_after IS NULL OR executed_at >= :executed_after)
 			AND (:executed_before IS NULL OR executed_at <= :executed_before)
-			AND shares = :shares 
-			AND price_per_share = :price_per_share 
+			AND (shares IS NULL OR shares = :shares)
+			AND (price_per_share IS NULL OR price_per_share = :price_per_share)
 			AND (:cash_over IS NULL OR cash_amount >= :cash_over)
 			AND (:cash_below IS NULL OR cash_amount <= :cash_below)
 			AND (:currency IS NULL OR currency = :currency)
