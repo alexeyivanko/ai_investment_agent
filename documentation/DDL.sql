@@ -11,6 +11,10 @@ CREATE TABLE instruments (
         CHECK (
             target_weight IS NULL
             OR target_weight BETWEEN 0 AND 100
+        ),
+    status VARCHAR(16) NOT NULL DEFAULT 'ACTIVE'
+        CHECK (
+            status IN ('ACTIVE', 'ARCHIVED')
         )
 );
 
