@@ -53,7 +53,7 @@ class PromptBuilder:
     @staticmethod
     def _load(documentation_dir: Path) -> str:
         parts: list[str] = []
-        promt = documentation_dir / "AI" / "promt.md"
+        promt = documentation_dir / "AI" / "chatbot_promt.md"
         parts.append(_strip_links(promt.read_text(encoding="utf-8")).strip())
 
         use_cases = sorted((documentation_dir / "logic" / "use cases").glob("*.md"))
